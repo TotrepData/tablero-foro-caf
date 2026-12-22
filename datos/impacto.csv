@@ -1,0 +1,11 @@
+﻿edicion,id_resultado,tipo,id_oportunidad,nombre,estado,monto_usd,corte,evidencia_contribucion,tipo_dato,archivo_origen,responsable,revisado,comentario
+2027,R01,Operación de crédito,O02,Resultado ejemplo 01,Aprobada,30000000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,R02,Operación de crédito,O04,Resultado ejemplo 02,Aprobada,50000000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,R03,Cooperación técnica,O09,Resultado ejemplo 03,Aprobada,500000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,R04,Operación de crédito,O11,Resultado ejemplo 04,Aprobada,20000000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,R05,Operación de crédito,O16,Resultado ejemplo 05,Aprobada,20000000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,R06,Cooperación técnica,O18,Resultado ejemplo 06,Aprobada,400000,12 meses,Por documentar,dummy,inventado para probar el tablero,gerencias de negocio,,
+2027,L01,Alianza,,Alianza ejemplo 01,Activa,,12 meses,Por documentar,dummy,inventado para probar el tablero,por definir,,
+2027,L02,Alianza,,Alianza ejemplo 02,Activa,,12 meses,Por documentar,dummy,inventado para probar el tablero,por definir,,
+2027,L03,Alianza,,Alianza ejemplo 03,Activa,,12 meses,Por documentar,dummy,inventado para probar el tablero,por definir,,
+2027,L04,Alianza,,Alianza ejemplo 04,Activa,,12 meses,Por documentar,dummy,inventado para probar el tablero,por definir,,

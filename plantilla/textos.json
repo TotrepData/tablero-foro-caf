@@ -1,0 +1,41 @@
+{
+  "nombres_de_archivos": {
+    "Matriz_medición_..._2027_depurado.xlsx": "Matriz de medición del Foro 2027",
+    "comentario en Matriz_medición_..._2027_depurado.xlsx": "Comentarios de la matriz de medición del Foro 2027",
+    "REGISTRADOS FORO ECONÓMICO 2501.xlsx": "Base de personas registradas en el Foro 2026",
+    "foro_panama_2025.pdf": "Informe de medios de 2025 elaborado con Meltwater",
+    "foro_panama_2026.pdf": "Informe de medios de 2026 elaborado con Meltwater",
+    "Resumen_Ejecutivo_Foro_CAF_2026.docx": "Resumen de la encuesta de opinión del Foro 2026",
+    "RUEDA_DE_NEGOCIOS_-_Histórica.xlsx": "Base histórica de la rueda de negocios de CAF"
+  },
+  "etiquetas": {
+    "Sede": "Centro de convenciones",
+    "Tecnología": "Conexión, audio y pantallas",
+    "Acreditación": "Entrega de credenciales",
+    "Inscripción": "Proceso de inscripción",
+    "Formatos": "Formatos de las sesiones",
+    "Speakers": "Conferencistas",
+    "Paneles": "Paneles de discusión",
+    "Temas": "Temas de la agenda",
+    "Autoridades": "Presencia de autoridades",
+    "Espacios": "Espacios de reunión",
+    "Alimentación": "Servicio de alimentación",
+    "Ingreso": "Ingreso a la sede",
+    "Negocios": "Enfoque en negocios",
+    "Puntualidad": "Puntualidad del programa",
+    "Acceso": "Acceso a las salas",
+    "Internacional": "Diversidad internacional",
+    "Mesas Cerradas": "Mesas cerradas",
+    "Bilaterales": "Reuniones bilaterales",
+    "Logística": "Organización logística",
+    "Agenda": "Agenda digital",
+    "Comunicación": "Comunicación con asistentes",
+    "Relevancia de contenidos": "Contenidos del Foro",
+    "Calidad de panelistas": "Calidad de los panelistas",
+    "Valor diferencial frente a otros foros": "Aporte frente a eventos similares",
+    "Pre preinscrita": "Preinscripción inicial",
+    "Inscrita": "Inscripción recibida",
+    "Aceptada": "Inscripción aceptada",
+    "Confirmada": "Participación confirmada"
+  }
+}

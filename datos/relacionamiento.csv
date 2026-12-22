@@ -1,0 +1,16 @@
+﻿edicion,bloque,item,corte,valor,base,tipo_dato,archivo_origen,responsable,revisado,comentario
+2027,contactos_por_participante,0,cierre,150,600,dummy,inventado para probar el tablero,por definir,,La columna item indica el número de contactos y la columna valor indica las personas
+2027,contactos_por_participante,1,cierre,100,600,dummy,inventado para probar el tablero,por definir,,La columna item indica el número de contactos y la columna valor indica las personas
+2027,contactos_por_participante,2,cierre,100,600,dummy,inventado para probar el tablero,por definir,,La columna item indica el número de contactos y la columna valor indica las personas
+2027,contactos_por_participante,3,cierre,100,600,dummy,inventado para probar el tablero,por definir,,La columna item indica el número de contactos y la columna valor indica las personas
+2027,contactos_por_participante,5,cierre,150,600,dummy,inventado para probar el tablero,por definir,,La columna item indica el número de contactos y la columna valor indica las personas
+2027,mantuvo_contacto,Sí,3 meses,150,300,dummy,inventado para probar el tablero,por definir,,La columna valor indica las personas y la columna base indica las respuestas
+2027,mantuvo_contacto,Sí,6 meses,80,200,dummy,inventado para probar el tablero,por definir,,La columna valor indica las personas y la columna base indica las respuestas
+2027,acuerdo,Acuerdo ejemplo 01,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 02,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 03,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 04,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 05,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 06,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 07,cierre,1,,dummy,inventado para probar el tablero,por definir,,
+2027,acuerdo,Acuerdo ejemplo 08,cierre,1,,dummy,inventado para probar el tablero,por definir,,

@@ -1,0 +1,11 @@
+﻿edicion,canal,metrica,valor,desde,hasta,tipo_dato,archivo_origen,responsable,revisado,comentario
+2025,Micrositio,Vistas,40603,2025-01-01,2025-01-31,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Adjuntar reporte de Google Analytics
+2025,Micrositio,Usuarios,17527,2025-01-01,2025-01-31,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Adjuntar reporte de Google Analytics
+2025,Video,Visualizaciones,352689,,,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Indicar periodo y separar vivo de diferido
+2026,Micrositio,Vistas,84050,2026-01-01,2026-01-31,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Adjuntar reporte de Google Analytics
+2026,Micrositio,Usuarios,42828,2026-01-01,2026-01-31,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Adjuntar reporte de Google Analytics
+2026,Video,Visualizaciones,419301,,,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,Indicar periodo y separar vivo de diferido
+2027,Micrositio,Vistas,100000,,,dummy,inventado para probar el tablero,DCE,,
+2027,Micrositio,Usuarios,50000,,,dummy,inventado para probar el tablero,DCE,,
+2027,Video,Visualizaciones en vivo,200000,,,dummy,inventado para probar el tablero,DCE,,
+2027,Video,Visualizaciones diferidas,300000,,,dummy,inventado para probar el tablero,DCE,,

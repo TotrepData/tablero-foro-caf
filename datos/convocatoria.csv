@@ -1,0 +1,127 @@
+﻿edicion,dimension,valor,registros,aprobados,asistentes,tipo_dato,archivo_origen,responsable,revisado,comentario
+2025,total,Total,3079,,,real,Matriz_medición_..._2027_depurado.xlsx,DCE,,"Dato de DCE, sin base de respaldo en la carpeta"
+2026,total,Total,7793,7110,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,El número de asistentes está pendiente. Un comentario de la matriz cita 6.671 acreditaciones
+2026,pais,Panamá,2922,2481,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Sin dato,1445,1400,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Colombia,561,519,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Ecuador,460,428,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Brasil,278,268,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Perú,215,201,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Estados Unidos,190,175,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Bolivia,181,176,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,España,152,149,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Argentina,148,139,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,México,131,123,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Chile,130,121,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Venezuela,128,109,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Costa Rica,85,84,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Guatemala,65,60,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Paraguay,63,61,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Honduras,61,57,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,República Dominicana,59,53,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,El Salvador,56,55,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Uruguay,54,53,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Francia,53,53,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Catar,37,37,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Alemania,30,30,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Jamaica,24,23,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Países Bajos,23,23,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Canadá,21,19,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,No válido,18,18,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Nicaragua,17,17,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Italia,16,16,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Trinidad y Tobago,16,16,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,India,14,13,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Barbados,10,9,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Corea del Sur,9,8,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Reino Unido,9,9,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Emiratos Árabes Unidos,8,8,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,China,7,7,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Japón,7,7,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Suiza,6,5,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Santa Lucía,5,5,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Bahamas,5,5,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Marruecos,5,4,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Granada,4,4,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Rusia,4,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Puerto Rico (territorio),4,4,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Arabia Saudita,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Antigua y Barbuda,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Haití,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Bélgica,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Belice,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Surinam,3,3,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Afganistán,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Andorra,2,0,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Dominica,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Austria,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Sudáfrica,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Suecia,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Portugal,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Guyana,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Libia,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Luxemburgo,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,República Checa,2,2,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Australia,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Bangladesh,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Aruba (territorio),1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Irlanda,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Grecia,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Filipinas,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Cuba,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Dinamarca,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Egipto,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Islandia,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Israel,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Malasia,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Martinica (territorio),1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Polonia,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Nigeria,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,San Vicente y las Granadinas,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,pais,Turquía,1,1,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Sector privado,2408,1991,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Sin dato,2046,2040,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Sector público,1304,1244,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Organismos multilaterales,707,680,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Otros,580,491,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Academia,257,199,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Bancos,248,228,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,sector,Cuerpo diplomático,243,237,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,"Nombre unificado, ver catalogos"
+2026,categoria,Asistente,4931,4255,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Invitado especial,1406,1399,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Prensa,435,435,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Staff,364,364,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Panelista,309,309,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Autoridad,243,243,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Sin dato,76,76,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,categoria,Organizador,29,29,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,estado,Aprobado,7110,7110,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,estado,Pendiente,650,0,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2026,estado,Rechazado,33,0,,real,REGISTRADOS FORO ECONÓMICO 2501.xlsx,DCE,,
+2027,total,Total,8000,7400,6000,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Panamá,3000,2800,2300,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Colombia,900,850,700,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Ecuador,600,550,450,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Brasil,600,550,450,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Perú,500,450,350,dummy,inventado para probar el tablero,DCE,,
+2027,pais,México,500,450,350,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Estados Unidos,400,350,300,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Argentina,400,350,300,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Chile,400,350,300,dummy,inventado para probar el tablero,DCE,,
+2027,pais,España,300,300,200,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Costa Rica,200,200,150,dummy,inventado para probar el tablero,DCE,,
+2027,pais,Jamaica,200,200,150,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Sector privado,3200,3000,2400,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Sector público,2000,1800,1500,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Organismos multilaterales,1000,900,750,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Academia,600,550,450,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Bancos,500,500,400,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Cuerpo diplomático,300,300,250,dummy,inventado para probar el tablero,DCE,,
+2027,sector,Otros,400,350,250,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Asistente,5200,4700,3700,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Invitado especial,1400,1350,1150,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Prensa,400,400,350,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Staff,400,400,350,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Panelista,300,300,250,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Autoridad,250,200,160,dummy,inventado para probar el tablero,DCE,,
+2027,categoria,Organizador,50,50,40,dummy,inventado para probar el tablero,DCE,,

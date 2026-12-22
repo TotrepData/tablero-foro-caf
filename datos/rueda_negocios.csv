@@ -1,0 +1,209 @@
+﻿edicion,rueda,rol,dimension,item,medida,cantidad,tipo_dato,archivo_origen,responsable,revisado,comentario
+2026,Bienes y servicios,Todos,total,Total,Empresas inscritas,474,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas distintas después de unificar nombres
+2026,Bienes y servicios,Todos,total,Total,Empresas asistentes,354,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas con al menos una persona asistente
+2026,Bienes y servicios,Todos,total,Total,Personas inscritas,674,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,total,Total,Personas asistentes,454,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Comprador,total,Total,Empresas inscritas,179,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas distintas después de unificar nombres
+2026,Bienes y servicios,Comprador,total,Total,Empresas asistentes,148,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas con al menos una persona asistente
+2026,Bienes y servicios,Comprador,total,Total,Personas inscritas,236,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Comprador,total,Total,Personas asistentes,180,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Exportador,total,Total,Empresas inscritas,298,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas distintas después de unificar nombres
+2026,Bienes y servicios,Exportador,total,Total,Empresas asistentes,208,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Empresas con al menos una persona asistente
+2026,Bienes y servicios,Exportador,total,Total,Personas inscritas,438,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Exportador,total,Total,Personas asistentes,274,real,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Ecuador,Empresas inscritas,71,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Ecuador,Empresas asistentes,54,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Colombia,Empresas inscritas,58,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Colombia,Empresas asistentes,44,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Panamá,Empresas inscritas,55,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Panamá,Empresas asistentes,42,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Estados Unidos,Empresas inscritas,37,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Estados Unidos,Empresas asistentes,29,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Perú,Empresas inscritas,28,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Perú,Empresas asistentes,21,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Costa Rica,Empresas inscritas,24,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Costa Rica,Empresas asistentes,18,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Brasil,Empresas inscritas,21,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Brasil,Empresas asistentes,14,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,México,Empresas inscritas,19,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,México,Empresas asistentes,17,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Argentina,Empresas inscritas,18,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Argentina,Empresas asistentes,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Chile,Empresas inscritas,18,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Chile,Empresas asistentes,13,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Bolivia,Empresas inscritas,17,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Bolivia,Empresas asistentes,13,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Uruguay,Empresas inscritas,16,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Uruguay,Empresas asistentes,12,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,El Salvador,Empresas inscritas,14,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,El Salvador,Empresas asistentes,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Jamaica,Empresas inscritas,12,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Jamaica,Empresas asistentes,9,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Paraguay,Empresas inscritas,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Paraguay,Empresas asistentes,10,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Canadá,Empresas inscritas,8,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Canadá,Empresas asistentes,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,República Dominicana,Empresas inscritas,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,República Dominicana,Empresas asistentes,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Trinidad y Tobago,Empresas inscritas,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Trinidad y Tobago,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Guatemala,Empresas inscritas,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Guatemala,Empresas asistentes,5,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Honduras,Empresas inscritas,5,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Honduras,Empresas asistentes,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,España,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,España,Empresas asistentes,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Venezuela,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Venezuela,Empresas asistentes,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Alemania,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Alemania,Empresas asistentes,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Azerbaiyán,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Azerbaiyán,Empresas asistentes,0,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Bélgica,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Bélgica,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,China,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,China,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Corea del Sur,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Corea del Sur,Empresas asistentes,0,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Cuba,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Cuba,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Curazao,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Curazao,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Francia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Francia,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Guyana,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Guyana,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,India,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,India,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Italia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Italia,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Portugal,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Portugal,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Puerto Rico,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Puerto Rico,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Reino Unido,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Reino Unido,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Rusia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,pais,Rusia,Empresas asistentes,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Otros / No determinado,Empresas inscritas,132,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Otros / No determinado,Empresas asistentes,100,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Agroalimentos,Empresas inscritas,113,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Agroalimentos,Empresas asistentes,91,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Comercio y distribución,Empresas inscritas,46,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Comercio y distribución,Empresas asistentes,36,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Servicios profesionales y empresariales,Empresas inscritas,41,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Servicios profesionales y empresariales,Empresas asistentes,29,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Manufacturas e industria,Empresas inscritas,31,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Manufacturas e industria,Empresas asistentes,21,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Tecnología y software,Empresas inscritas,30,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Tecnología y software,Empresas asistentes,23,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Sistema moda (textiles, confecciones, calzado, accesorios)",Empresas inscritas,15,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Sistema moda (textiles, confecciones, calzado, accesorios)",Empresas asistentes,13,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Construcción y materiales,Empresas inscritas,14,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Construcción y materiales,Empresas asistentes,5,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Energía y medio ambiente,Empresas inscritas,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Energía y medio ambiente,Empresas asistentes,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Educación, cultura y medios",Empresas inscritas,9,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Educación, cultura y medios",Empresas asistentes,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Salud y farmacéutica,Empresas inscritas,9,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Salud y farmacéutica,Empresas asistentes,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Artesanías, decoración y hogar",Empresas inscritas,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Artesanías, decoración y hogar",Empresas asistentes,4,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Turismo,Empresas inscritas,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Turismo,Empresas asistentes,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Químicos, cosméticos y cuidado personal",Empresas inscritas,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,"Químicos, cosméticos y cuidado personal",Empresas asistentes,4,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Transporte y logística,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2026,Bienes y servicios,Todos,sector,Transporte y logística,Empresas asistentes,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,
+2027,Bienes y servicios,Todos,total,Total,Empresas inscritas,672,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Comprador,total,Total,Empresas inscritas,176,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Exportador,total,Total,Empresas inscritas,502,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Colombia,Empresas inscritas,122,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Ecuador,Empresas inscritas,77,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Panamá,Empresas inscritas,72,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Costa Rica,Empresas inscritas,59,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,México,Empresas inscritas,38,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Perú,Empresas inscritas,36,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Argentina,Empresas inscritas,29,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Uruguay,Empresas inscritas,29,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Chile,Empresas inscritas,24,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Bolivia,Empresas inscritas,21,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Brasil,Empresas inscritas,20,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Guatemala,Empresas inscritas,19,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Paraguay,Empresas inscritas,19,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Trinidad y Tobago,Empresas inscritas,19,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Estados Unidos,Empresas inscritas,18,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Venezuela,Empresas inscritas,13,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,República Dominicana,Empresas inscritas,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Canadá,Empresas inscritas,8,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,El Salvador,Empresas inscritas,8,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,España,Empresas inscritas,5,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Honduras,Empresas inscritas,5,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Alemania,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Francia,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Portugal,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Puerto Rico,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Reino Unido,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Australia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Bélgica,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,China,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Croacia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Emiratos Árabes Unidos,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Haití,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Japón,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Noruega,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Rusia,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,pais,Surinam,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Agroalimentos,Empresas inscritas,215,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Tecnología y software,Empresas inscritas,83,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Servicios profesionales y empresariales,Empresas inscritas,71,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Comercio y distribución,Empresas inscritas,62,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,"Sistema moda (textiles, confecciones, calzado, accesorios)",Empresas inscritas,53,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Manufacturas e industria,Empresas inscritas,38,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Otros / No determinado,Empresas inscritas,28,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,"Químicos, cosméticos y cuidado personal",Empresas inscritas,26,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Salud y farmacéutica,Empresas inscritas,21,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Construcción y materiales,Empresas inscritas,19,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,"Artesanías, decoración y hogar",Empresas inscritas,15,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Energía y medio ambiente,Empresas inscritas,15,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Transporte y logística,Empresas inscritas,10,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,"Educación, cultura y medios",Empresas inscritas,9,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,sector,Turismo,Empresas inscritas,7,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,estado,Pre preinscrita,Empresas inscritas,133,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,estado,Inscrita,Empresas inscritas,35,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,estado,Aceptada,Empresas inscritas,204,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,estado,Confirmada,Empresas inscritas,300,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Bienes y servicios,Todos,participacion_previa,Participó en 2026,Empresas inscritas,104,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,"Cruce por nombre de empresa, sujeto a verificación"
+2027,Turismo,Todos,total,Total,Empresas inscritas,48,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Comprador,total,Total,Empresas inscritas,48,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,México,Empresas inscritas,10,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Ecuador,Empresas inscritas,8,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Argentina,Empresas inscritas,4,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Estados Unidos,Empresas inscritas,4,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Brasil,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Canadá,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Colombia,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Perú,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Panamá,Empresas inscritas,2,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Chile,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Costa Rica,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,España,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Honduras,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Paraguay,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,República Dominicana,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Uruguay,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,pais,Vietnam,Empresas inscritas,1,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,sector,Turismo,Empresas inscritas,48,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,estado,Pre preinscrita,Empresas inscritas,6,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,estado,Inscrita,Empresas inscritas,3,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,estado,Aceptada,Empresas inscritas,11,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,estado,Confirmada,Empresas inscritas,28,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,Lista preliminar al 17 de diciembre de 2026
+2027,Turismo,Todos,participacion_previa,Participó en 2026,Empresas inscritas,0,calculado,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,"Cruce por nombre de empresa, sujeto a verificación"
+2026,Bienes y servicios,Todos,resultado,Citas programadas,Citas programadas,,sin_dato,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,El archivo recibido tiene este campo vacío
+2026,Bienes y servicios,Todos,resultado,Citas celebradas,Citas celebradas,,sin_dato,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,El archivo recibido tiene este campo vacío
+2026,Bienes y servicios,Todos,resultado,Acuerdos cerrados,Acuerdos cerrados,,sin_dato,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,El archivo recibido tiene este campo vacío
+2026,Bienes y servicios,Todos,resultado,Valor de los acuerdos en USD,Valor de los acuerdos en USD,,sin_dato,RUEDA_DE_NEGOCIOS_-_Histórica.xlsx,DADMI y AmCham,,El archivo recibido tiene este campo vacío
+2027,Bienes y servicios,Todos,resultado,Citas programadas,Citas programadas,2000,dummy,inventado para probar el tablero,DADMI y AmCham,,
+2027,Bienes y servicios,Todos,resultado,Citas celebradas,Citas celebradas,1500,dummy,inventado para probar el tablero,DADMI y AmCham,,
+2027,Bienes y servicios,Todos,resultado,Acuerdos cerrados,Acuerdos cerrados,100,dummy,inventado para probar el tablero,DADMI y AmCham,,
+2027,Bienes y servicios,Todos,resultado,Valor de los acuerdos en USD,Valor de los acuerdos en USD,20000000,dummy,inventado para probar el tablero,DADMI y AmCham,,

@@ -1,0 +1,10 @@
+# Entorno de Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Archivos del sistema
+.DS_Store
+
+# Excel de trabajo, que puede contener nombres propios
+*.xlsx

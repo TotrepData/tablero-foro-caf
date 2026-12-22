@@ -1,0 +1,16 @@
+﻿tema,detalle
+Qué es,"Base única para el tablero del Foro. Una pestaña por tema, una fila por dato."
+Cómo revisar,"Filtre por responsable y escriba sí en la columna revisado. Escriba el dato correcto en valor_corregido. En las pestañas sin esa columna, use comentario."
+No cambiar,"Nombres de pestañas, encabezados, ni los id. El tablero los usa para leer los datos."
+Reemplazar un dummy,"Escriba el dato real encima, cambie tipo_dato a real y ponga el archivo de origen."
+tipo_dato real,Tomado de un archivo de la carpeta
+tipo_dato calculado,Obtenido a partir de un archivo de la carpeta
+tipo_dato estimado,La fuente lo reportó como aproximado
+tipo_dato dummy,Inventado. Solo aparece en la edición 2027 y se debe reemplazar antes de publicar
+tipo_dato sin_dato,No existe o está pendiente. Se deja vacío a propósito
+estado,"utilizable, revisar, sin_dato o dummy. Es una propuesta por validar"
+mediciones,Un dato principal por indicador y edición. Las demás filas son desgloses o cifras en conflicto
+Textos por validar,"En indicadores, las columnas nombre_corto, para_que_se_mide, formula y fuente_descrita son una propuesta"
+Datos personales,No se incluyó la lista de personas registradas. En instituciones puede haber nombres propios que alguien escribió en ese campo. La corrección persona a persona se hace en la base original
+Ejemplo de fila revisada,"La columna revisado dice sí, valor_corregido dice 6671 y comentario indica el reporte que respalda el dato."
+Corte,"22 de diciembre de 2026, con 17 archivos"
