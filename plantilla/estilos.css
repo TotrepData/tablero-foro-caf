@@ -1,13 +1,16 @@
 :root {
-  --ink: #14233a;
-  --mid: #56647a;
+  --ink: #1c2b36;
+  --mid: #53626e;
   --line: #d5dbe3;
   --soft: #f1f4f7;
   --k: 0.72;
-  --b: #0b5cab;
-  --b2: #7fb0dd;
+  /* Colores de la plantilla institucional de CAF */
+  --azul: #085379;
+  --verde: #5dba4a;
+  --b: #007dd2;
+  --b2: #8cc5ec;
   --g: #c3cbd6;
-  --o: #c8660a;
+  --o: #b85a08;
   --o2: #eeb27a;
   color-scheme: light;
 }
@@ -16,7 +19,6 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;
 }
 body {
   margin: 0;
@@ -44,58 +46,117 @@ select {
   margin: 0 auto;
   padding: 0 24px;
 }
-#top {
+#cab {
+  background: var(--azul);
+  color: #fff;
+  border-bottom: 6px solid var(--verde);
+}
+#cab .in {
+  display: flex;
+  gap: 12px 32px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 24px;
+  padding-bottom: 18px;
+}
+#cab p {
+  margin: 8px 0 0;
+}
+#ver {
+  font-size: 16px;
+  margin: 24px 0 0;
+}
+/* Botones que abren y cierran cada sección */
+#secs {
   position: sticky;
   top: 0;
-  background: #fff;
-  border-bottom: 1px solid var(--ink);
   z-index: 5;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 0;
+  background: #fff;
 }
-#top .in {
+#secs button {
+  position: relative;
   display: flex;
-  gap: 8px 26px;
-  align-items: center;
-  min-height: 54px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 28px 12px 13px;
+  border: 0;
+  background: var(--azul);
+  color: #fff;
+  text-align: left;
+  line-height: 1.25;
+  cursor: pointer;
 }
-#top nav {
-  display: flex;
-  gap: 20px;
-  flex: 1;
+#secs button[hidden],
+#sinrueda:empty {
+  display: none;
 }
-#top a {
-  color: var(--ink);
-  text-decoration: none;
+#secs button::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 13px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-#top a:hover {
-  text-decoration: underline;
+#secs b {
+  font-size: 15px;
+  font-weight: 700;
+}
+#secs span {
+  font-size: 12.5px;
+}
+#secs button:hover {
+  background: #06405e;
+}
+#secs button[aria-expanded="true"] {
+  background: var(--verde);
+  color: #0b2330;
+}
+#secs button[aria-expanded="true"]::after {
+  top: 18px;
+  transform: rotate(225deg);
 }
 #ed {
   display: flex;
 }
 #ed button {
-  border: 1px solid var(--ink);
-  background: #fff;
-  padding: 5px 14px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  padding: 6px 16px;
   cursor: pointer;
   margin-left: -1px;
 }
+#ed button:hover {
+  background: #06405e;
+}
 #ed button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  background: #fff;
+  color: var(--azul);
+  font-weight: 700;
+}
+#ed button:focus-visible {
+  outline-color: var(--verde);
 }
 h1 {
   font-size: 32px;
   line-height: 1.15;
   font-weight: 600;
-  margin: 38px 0 8px;
+  margin: 0;
   text-wrap: balance;
 }
 h2 {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--azul);
   margin: 0;
 }
 h3 {
@@ -131,9 +192,9 @@ small,
 #five {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  margin: 26px 0 0;
+  border-top: 3px solid var(--azul);
+  border-bottom: 1px solid var(--azul);
+  margin: 22px 0 0;
 }
 #five button {
   all: unset;
@@ -156,9 +217,10 @@ small,
   outline: 2px solid var(--b);
 }
 #five b {
-  font-size: 34px;
+  font-size: 42px;
   line-height: 1.1;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--azul);
 }
 #five button > span:first-child {
   min-height: 44px;
@@ -174,12 +236,10 @@ small,
 #five .no {
   font-size: 20px;
   color: var(--mid);
-  line-height: 37px;
+  line-height: 46px;
 }
 section {
-  padding-top: 20px;
-  margin-top: 56px;
-  border-top: 1px solid var(--ink);
+  padding-top: 16px;
 }
 section > .s {
   margin-top: 2px;
@@ -219,6 +279,9 @@ section > .s {
 .sw {
   background: repeating-linear-gradient(135deg, var(--c, var(--b)) 0 2px, #fff 2px 6px) !important;
   border: 1px solid var(--c, var(--b));
+}
+.b > div > i + span {
+  font-weight: 600;
 }
 .st {
   display: flex;
@@ -293,8 +356,9 @@ td {
 }
 .nums b {
   display: block;
-  font-size: 26px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--azul);
   line-height: 1.2;
 }
 .seg button {
@@ -310,13 +374,31 @@ td {
   font-weight: 600;
 }
 .btn {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--azul);
   background: #fff;
+  color: var(--azul);
+  font-weight: 600;
+  margin: 0 4px 6px 0;
   padding: 7px 14px;
   cursor: pointer;
 }
 .btn:hover {
   background: var(--soft);
+}
+/* Descargas */
+.des {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+.des .btn {
+  margin: 0;
+}
+.pie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
 }
 #fil {
   display: flex;
@@ -378,7 +460,9 @@ h4 {
   flex: none;
 }
 footer {
-  margin: 50px 0 60px;
+  margin: 32px 0 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
 ul {
   margin: 6px 0;
@@ -392,6 +476,7 @@ ul {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   .r,
+  .pie,
   .dos {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -408,28 +493,28 @@ ul {
   .b {
     grid-template-columns: 120px minmax(0, 1fr);
   }
-  #top nav {
-    order: 3;
-    flex-basis: 100%;
-    gap: 16px;
-    font-size: 14px;
-    overflow-x: auto;
-    white-space: nowrap;
+  #cab .in {
+    flex-direction: column;
+  }
+  #secs {
+    position: static;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
   }
   h1 {
     font-size: 26px;
   }
-  html {
-    scroll-padding-top: 100px;
-  }
 }
 @media print {
-  #top {
-    position: static;
+  section[hidden]:not(.na) {
+    display: block;
   }
   .btn,
+  .des,
+  footer,
   #fil,
-  #top nav,
+  #secs,
+  #ver,
   #ed {
     display: none;
   }

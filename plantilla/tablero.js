@@ -76,6 +76,8 @@ const cif = (id, l) => {
   return `<button class="lk" data-id="${id}"><b>${fm(m) ?? "Sin dato"}</b>${l} ${tag(m)}</button>`;
 };
 
+// Ediciones que no tienen ni tendrán información de la rueda de negocios
+const SIN_RUEDA = [2025];
 const TEXTOS = JSON.parse($("#textos").textContent);
 // Fuentes y áreas responsables
 const NM = TEXTOS.nombres_de_archivos;
@@ -136,7 +138,7 @@ function draw() {
     .map(([id, l]) => {
       const m = M(id),
         p = Pv && M(id, Pv);
-      return `<button data-id="${id}"><span>${id === "I01" && esR(m) ? "Personas registradas en el Foro" : l}</span>${fm(m) ? `<b>${fm(m)}</b>` : '<span class="no">Sin dato</span>'}<span class="t">${!Pv ? "Primera edición con datos" : fm(p) ? `${fm(p)}${id === "I01" && esR(p) ? " personas registradas" : ""} en ${Pv}` : `Sin dato en ${Pv}`}</span>${tag(m)}</button>`;
+      return `<button data-id="${id}"><span>${id === "I01" && esR(m) ? "Personas registradas en el Foro" : l}</span>${fm(m) ? `<b>${fm(m)}</b>` : '<span class="no">Sin dato</span>'}<span class="t">${!Pv ? (fm(m) ? "Primera edición con datos" : "") : fm(p) ? `${fm(p)}${id === "I01" && esR(p) ? " personas registradas" : ""} en ${Pv}` : `Sin dato en ${Pv}`}</span>${tag(m)}</button>`;
     })
     .join("");
 
@@ -550,7 +552,16 @@ function draw() {
         `${fR}. La medición está pendiente.`,
         "Una cita es una reunión entre una empresa que vende y una que compra. Un acuerdo es un compromiso comercial reportado por las empresas.",
       );
-  $("#b6").innerHTML = h;
+  const sr = SIN_RUEDA.includes(Y),
+    bR = $('[aria-controls="s6"]');
+  $("#b6").innerHTML = sr ? "" : h;
+  $("#s6").classList.toggle("na", sr);
+  $("#sinrueda").textContent = sr ? `La edición ${Y} no tiene información de la rueda de negocios.` : "";
+  bR.hidden = sr;
+  if (sr) {
+    bR.setAttribute("aria-expanded", "false");
+    $("#s6").hidden = true;
+  }
 
   // Sección 3. Seguimiento a los tres y seis meses
   const mc = of("relacionamiento", (r) => r.bloque === "mantuvo_contacto");
@@ -854,3 +865,200 @@ $("#sv").onclick = () => {
   $("#msg").textContent = "El tablero se guardó en la carpeta de descargas.";
 };
 draw();
+
+// Abre una sección y cierra las demás. Con null se cierran todas
+const botones = [...document.querySelectorAll("#secs button")];
+function abrir(id) {
+  for (const b of botones) {
+    const s = b.getAttribute("aria-controls");
+    b.setAttribute("aria-expanded", s === id);
+    $("#" + s).hidden = s !== id;
+  }
+  if (!id) return;
+  const barra = $("#secs"),
+    fija = getComputedStyle(barra).position === "sticky" ? barra.offsetHeight : 0;
+  scrollTo({ top: $("#" + id).getBoundingClientRect().top + scrollY - fija });
+}
+$("#secs").onclick = (v) => {
+  const b = v.target.closest("button");
+  if (b) abrir(b.getAttribute("aria-expanded") === "true" ? null : b.getAttribute("aria-controls"));
+};
+abrir(null);
+
+// Descarga de datos en Excel. Las columnas internas de revisión quedan fuera
+const fuente = (r) => (r.tipo_dato === "dummy" ? "Dato inventado para mostrar el diseño" : NM[r.archivo_origen] || r.archivo_origen);
+const TIPO = { real: "Real", calculado: "Calculado", estimado: "Estimado", dummy: "Dato de prueba", sin_dato: "Sin dato" };
+const NOMBRES = {
+  pais: "País",
+  sector: "Sector",
+  categoria: "Categoría",
+  estado: "Estado",
+  total: "Total",
+  participacion_previa: "Participación previa",
+  resultado: "Resultado",
+  preservar: "Qué conservar",
+  mejorar: "Qué mejorar",
+  resumen: "Resumen",
+  resumen_recalculado: "Resumen con el criterio de búsqueda de 2026",
+  medio: "Medio",
+  mensaje_clave: "Mensaje clave",
+  eco_social: "Eco en redes sociales",
+  menciones_por_red: "Menciones por red",
+  cobertura_por_pais: "Cobertura por país",
+  contactos_por_participante: "Contactos por participante",
+  mantuvo_contacto: "Mantuvo el contacto",
+  acuerdo: "Acuerdo",
+};
+const nom = (k) => (r) => NOMBRES[r[k]] || r[k];
+const ED = ["Edición", "edicion"],
+  FIN = [
+    ["Tipo de dato", (r) => TIPO[r.tipo_dato] || r.tipo_dato],
+    ["Fuente", fuente],
+  ];
+// Cada hoja tiene nombre, tabla de origen, columnas y un filtro opcional
+const HOJAS = {
+  convocatoria: ["Convocatoria", "convocatoria", [ED, ["Clasificación", nom("dimension")], ["Valor", "valor"], ["Registros", "registros"], ["Aprobados", "aprobados"], ["Asistentes", "asistentes"], ...FIN]],
+  actividades: ["Actividades", "actividades", [ED, ["Actividad", "actividad"], ["Tipo", "tipo"], ["Cantidad", "cantidad"], ["Asistentes", "asistentes"], ["Respuestas de encuesta", "respuestas_encuesta"], ["Calificación promedio de 1 a 5", "satisfaccion_promedio_1a5"], ...FIN]],
+  medios: ["Medios", "medios", [ED, ["Tema", nom("bloque")], ["Detalle", "item"], ["Valor", "valor"], ["Unidad", "unidad"], ["Término buscado", "termino_buscado"], ["Desde", "desde"], ["Hasta", "hasta"], ...FIN]],
+  digital: ["Página web y video", "digital", [ED, ["Canal", "canal"], ["Medida", "metrica"], ["Valor", "valor"], ["Desde", "desde"], ["Hasta", "hasta"], ...FIN]],
+  satisfaccion: ["Satisfacción", "satisfaccion", [ED, ["Pregunta", "pregunta"], ["Opción", "opcion"], ["Respuestas", "respuestas"], ...FIN]],
+  encuesta: ["Encuesta 2026", "encuesta_2026", [ED, ["Pregunta", nom("pregunta")], ["Ámbito", "ambito"], ["Categoría", (r) => lb(r.categoria)], ["Menciones", "menciones"], ["Respuestas totales", "respuestas_totales"], ["Porcentaje", "porcentaje"], ...FIN]],
+  contactos: ["Contactos y acuerdos", "relacionamiento", [ED, ["Tema", nom("bloque")], ["Detalle", "item"], ["Momento", "corte"], ["Valor", "valor"], ["Total de respuestas", "base"], ...FIN], (r) => r.bloque !== "mantuvo_contacto"],
+  mantuvo: ["Contactos después del Foro", "relacionamiento", [ED, ["Tema", nom("bloque")], ["Detalle", "item"], ["Momento", "corte"], ["Valor", "valor"], ["Total de respuestas", "base"], ...FIN], (r) => r.bloque === "mantuvo_contacto"],
+  oportunidades: ["Oportunidades", "oportunidades", [ED, ["Código", "id_oportunidad"], ["Tipo", "tipo"], ["País", "pais"], ["Sector", "sector_tema"], ["Etapa", "etapa"], ["Monto potencial en USD", "monto_potencial_usd"], ["En cartera a los 3 meses", "en_pipeline_3m"], ["En cartera a los 6 meses", "en_pipeline_6m"], ...FIN]],
+  rueda: ["Rueda de negocios", "rueda_negocios", [ED, ["Rueda", "rueda"], ["Rol", "rol"], ["Clasificación", nom("dimension")], ["Detalle", "item"], ["Medida", "medida"], ["Cantidad", "cantidad"], ...FIN]],
+  resultados: ["Resultados", "impacto", [ED, ["Código", "id_resultado"], ["Tipo", "tipo"], ["Nombre", "nombre"], ["Estado", "estado"], ["Monto en USD", "monto_usd"], ["Momento", "corte"], ...FIN]],
+  mediciones: ["Cifras por indicador", "mediciones", [["Código", "id_indicador"], ["Indicador", "indicador"], ED, ["Momento", "corte"], ["Medida", "medida"], ["Valor", val], ["Unidad", "unidad"], ["Por confirmar", (r) => (r.estado === "revisar" && r.revisado !== "sí" ? "sí" : "no")], ...FIN]],
+  indicadores: ["Definición de indicadores", "indicadores", [["Código", "id_indicador"], ["Indicador", "nombre_corto"], ["Nivel", "nivel"], ["Categoría", "categoria"], ["Para qué se mide", "para_que_se_mide"], ["Cálculo", "formula"], ["Unidad", "unidad"], ["Momento", "momento"], ["Fuente", cl]]],
+};
+const DESCARGAS = {
+  s1: ["Participacion_y_difusion", ["convocatoria", "actividades", "medios", "digital"]],
+  s2: ["Satisfaccion_y_contactos", ["satisfaccion", "encuesta", "contactos", "oportunidades"]],
+  s6: ["Rueda_de_negocios", ["rueda"]],
+  s3: ["Seguimiento", ["mantuvo", "oportunidades"]],
+  s4: ["Resultados", ["resultados"]],
+  s5: ["Indicadores", ["mediciones", "indicadores"]],
+  todo: ["Todos_los_datos", Object.keys(HOJAS)],
+};
+// Arma un archivo ZIP sin compresión, que es el formato base de un .xlsx
+function zip(archivos) {
+  const te = new TextEncoder(),
+    crc = (b) => {
+      let c = -1;
+      for (const x of b) {
+        c ^= x;
+        for (let k = 8; k--;) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+      }
+      return (c ^ -1) >>> 0;
+    },
+    partes = [],
+    indice = [];
+  let pos = 0,
+    largo = 0;
+  for (const [nombre, texto] of archivos) {
+    const n = te.encode(nombre),
+      b = te.encode(texto),
+      cab = (central) => {
+        const d = new DataView(new ArrayBuffer(central ? 46 : 30)),
+          o = central ? 2 : 0;
+        d.setUint32(0, central ? 0x02014b50 : 0x04034b50, true);
+        if (central) d.setUint16(4, 20, true);
+        d.setUint16(4 + o, 20, true);
+        d.setUint16(6 + o, 0x800, true);
+        d.setUint16(12 + o, 0x21, true);
+        d.setUint32(14 + o, crc(b), true);
+        d.setUint32(18 + o, b.length, true);
+        d.setUint32(22 + o, b.length, true);
+        d.setUint16(26 + o, n.length, true);
+        if (central) d.setUint32(42, pos, true);
+        return d.buffer;
+      };
+    partes.push(cab(false), n, b);
+    indice.push(cab(true), n);
+    pos += 30 + n.length + b.length;
+    largo += 46 + n.length;
+  }
+  const f = new DataView(new ArrayBuffer(22));
+  f.setUint32(0, 0x06054b50, true);
+  f.setUint16(8, archivos.length, true);
+  f.setUint16(10, archivos.length, true);
+  f.setUint32(12, largo, true);
+  f.setUint32(16, pos, true);
+  return new Blob([...partes, ...indice, f.buffer], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  });
+}
+function libro(clave) {
+  const hojas = DESCARGAS[clave][1].map((h) => {
+    const [nombre, tabla, col, filtro = () => true] = HOJAS[h];
+    return [
+      nombre,
+      [
+        col.map((c) => c[0]),
+        ...X[tabla].filter(filtro).map((r) => col.map((c) => (typeof c[1] === "function" ? c[1](r) : r[c[1]]))),
+      ],
+    ];
+  });
+  hojas.unshift([
+    "Léeme",
+    [
+      ["Tema", "Detalle"],
+      ["Contenido", "Datos del tablero de resultados del Foro Económico Internacional América Latina y el Caribe."],
+      ["Ediciones", lista(E.map(String))],
+      ["Dato de prueba", "Cifra inventada para mostrar el diseño del tablero. No debe citarse."],
+      ["Calculado", "Cifra obtenida a partir de los documentos de origen."],
+      ["Estimado", "Cifra aproximada. No proviene de un conteo directo."],
+      ["Uso", "Este archivo es de consulta. Para actualizar el tablero se usa la base de datos original en Excel."],
+    ],
+  ]);
+  if (DESCARGAS[clave][1].includes("rueda"))
+    hojas[0][1].push(["Rueda de negocios", `No hay información de ${lista(SIN_RUEDA.map(String))}.`]);
+  const xe = (v) => e(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""),
+    xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',
+    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+    of_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    pk = "http://schemas.openxmlformats.org/package/2006/",
+    tipo = "application/vnd.openxmlformats-officedocument.spreadsheetml.",
+    celda = (v, s) =>
+      !has(v)
+        ? "<c/>"
+        : typeof v === "number"
+          ? `<c><v>${v}</v></c>`
+          : `<c t="inlineStr"${s ? ' s="1"' : ""}><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+  return zip([
+    [
+      "[Content_Types].xml",
+      `${xml}<Types xmlns="${pk}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${tipo}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${tipo}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${tipo}worksheet+xml"/>`).join("")}</Types>`,
+    ],
+    [
+      "_rels/.rels",
+      `${xml}<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${of_}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    ],
+    [
+      "xl/workbook.xml",
+      `${xml}<workbook xmlns="${ns}" xmlns:r="${of_}"><sheets>${hojas.map((h, i) => `<sheet name="${xe(h[0])}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+    ],
+    [
+      "xl/_rels/workbook.xml.rels",
+      `${xml}<Relationships xmlns="${pk}relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${of_}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${of_}/styles" Target="styles.xml"/></Relationships>`,
+    ],
+    [
+      "xl/styles.xml",
+      `${xml}<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF085379"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    ],
+    ...hojas.map(([, filas], i) => [
+      `xl/worksheets/sheet${i + 1}.xml`,
+      `${xml}<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${filas[0].map((_, c) => `<col min="${c + 1}" max="${c + 1}" customWidth="1" width="${Math.min(60, Math.max(...filas.map((f) => String(f[c] ?? "").length)) + 3)}"/>`).join("")}</cols><sheetData>${filas.map((f, k) => `<row>${f.map((v) => celda(v, !k)).join("")}</row>`).join("")}</sheetData></worksheet>`,
+    ]),
+  ]);
+}
+document.addEventListener("click", (v) => {
+  const b = v.target.closest("[data-dl]");
+  if (!b) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(libro(b.dataset.dl));
+  a.download = `Foro_CAF_${DESCARGAS[b.dataset.dl][0]}.xlsx`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+$("#pdf").onclick = () => print();
