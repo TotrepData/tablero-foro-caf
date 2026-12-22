@@ -4,6 +4,8 @@ Este repositorio convierte los datos del Foro en un tablero HTML. Incluye un not
 
 Los datos de 2025 y 2026 provienen de documentos de CAF. Los datos de 2027 son inventados y sirven para mostrar el diseño. En los gráficos aparecen con rayas. Las inscripciones a la rueda de negocios de 2027 son reales y tienen corte al 17 de diciembre de 2026.
 
+El tablero se puede ver en https://totrepdata.github.io/tablero-foro-caf/
+
 ## Contenido
 
 | Ruta | Contenido |
@@ -19,6 +21,7 @@ Los datos de 2025 y 2026 provienen de documentos de CAF. Los datos de 2027 son i
 | `plantilla/textos.json` | Nombres descriptivos de archivos y categorías |
 | `construir.py` | Creación del tablero desde la terminal |
 | `salida/Tablero_Foro_CAF.html` | Tablero terminado |
+| `index.html` | Entrada del sitio web, que abre el tablero terminado |
 
 ## Instalación en Mac
 
@@ -79,4 +82,4 @@ Después de cada cambio, ejecute `python construir.py`.
 
 La base de la rueda de negocios contiene nombres y correos de personas. El repositorio incluye solo totales por país, sector y etapa.
 
-La pestaña `instituciones` del Excel puede contener nombres propios. El código la omite al crear los CSV y el archivo `.gitignore` excluye los Excel del repositorio. Los datos incluidos son de uso interno, por lo que un repositorio en línea debe ser privado.
+La pestaña `instituciones` del Excel puede contener nombres propios. El código la omite al crear los CSV y el archivo `.gitignore` excluye los Excel del repositorio. Este repositorio es público, por lo que no se deben agregar archivos con nombres, correos u otros datos personales.
