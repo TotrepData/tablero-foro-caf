@@ -1,3 +1,7 @@
+// La dirección terminada en #interno muestra la carga de datos y las áreas responsables
+const INTERNO = location.hash === "#interno";
+document.body.classList.toggle("interno", INTERNO);
+addEventListener("hashchange", () => location.reload());
 // Funciones de apoyo
 const $ = (s) => document.querySelector(s),
   e = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
@@ -20,7 +24,9 @@ let X = JSON.parse($("#datos").textContent),
   Y,
   dim = "pais",
   fr = "",
-  fe = "";
+  fe = "",
+  abierta = null,
+  elegido = "I01";
 const num = (v, d = 1) => {
   const [a, b] = String(Math.abs(+(+v).toFixed(d))).split(".");
   return (v < 0 ? "−" : "") + a.replace(/\B(?=(\d{3})+$)/g, ".") + (b ? "," + b : "");
@@ -54,10 +60,30 @@ const of = (t, f = () => 1) => X[t].filter((r) => +r.edicion === Y && f(r)),
   dc = (a) => (a.some((r) => r.tipo_dato === "dummy") ? "d" : "");
 const sum = (a, k) => a.reduce((s, r) => s + (+r[k] || 0), 0);
 const ind = (id) => X.indicadores.find((i) => i.id_indicador === id);
-const row = (h, p, b, f, m) =>
-  `<div class="r"><div><h3>${h}</h3>${p ? `<p>${p}</p>` : ""}</div><div>${b}<dl class="nt"><dt>Fuente</dt><dd>${e(f)}</dd><dt>Metodología</dt><dd>${e(m)}</dd></dl></div></div>`;
-const none = (id) =>
-  `<div class="em">Este dato está pendiente para ${Y}. ${e(area(ind(id)?.responsable))}</div>`;
+// Los datos sin cifra se reúnen en una lista al final de cada sección
+const PEND = Symbol();
+let pendientes = [];
+const row = (h, p, b, f, m) => {
+  if (Array.isArray(b) && b[0] === PEND) {
+    pendientes.push([h, b[1]]);
+    return "";
+  }
+  return `<div class="r"><div><h3>${h}</h3>${p ? `<p>${p}</p>` : ""}</div><div>${b}<details class="fm"><summary>Fuente y metodología</summary><dl class="nt"><dt>Fuente</dt><dd>${e(f)}</dd><dt>Metodología</dt><dd>${e(m)}</dd></dl></details></div></div>`;
+};
+const none = (id) => [PEND, area(ind(id)?.responsable)];
+// Escribe una sección, agrega sus pendientes y avisa en el botón si está vacía
+function seccion(n, h) {
+  const p = pendientes;
+  pendientes = [];
+  $("#b" + n).innerHTML =
+    h +
+    (p.length
+      ? `<div class="r pend"><div><h3>Datos pendientes para ${Y}</h3></div><ul>${p.map(([x, a]) => `<li>${x}${INTERNO ? ` <small>${e(a)}</small>` : ""}</li>`).join("")}</ul></div>`
+      : "");
+  const s = $(`#secs [aria-controls="s${n}"] span`);
+  s.querySelector("em")?.remove();
+  if (!h) s.insertAdjacentHTML("beforeend", `<em>Pendiente</em>`);
+}
 const bars = (a, o = {}) => {
   const mx = o.max || Math.max(...a.map((r) => r[1]), 1);
   return (
@@ -112,12 +138,43 @@ const area = (x) =>
 const LB = TEXTOS.etiquetas,
   lb = (x) => LB[x] || x;
 const lista = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a.at(-1));
+// Abre una sección y cierra las demás. Con null se cierran todas
+const botones = [...document.querySelectorAll("#secs button")];
+$("#tabs").innerHTML = botones
+  .map((b) => `<button type="button" aria-controls="${b.getAttribute("aria-controls")}">${b.querySelector("b").textContent}</button>`)
+  .join("");
+function pintar() {
+  for (const b of document.querySelectorAll("[aria-controls]"))
+    b.setAttribute("aria-expanded", b.getAttribute("aria-controls") === abierta);
+  for (const b of botones) {
+    const s = b.getAttribute("aria-controls");
+    $("#" + s).hidden = s !== abierta;
+    $(`#tabs [aria-controls="${s}"]`).hidden = b.hidden;
+  }
+  barra();
+}
+function abrir(id) {
+  abierta = id;
+  pintar();
+  if (id === "s5") evolucion();
+  if (id) scrollTo({ top: $("#secs").getBoundingClientRect().top + scrollY });
+}
+$("#secs").onclick = $("#tabs").onclick = (v) => {
+  const s = v.target.closest("button")?.getAttribute("aria-controls");
+  if (s) abrir(s === abierta ? null : s);
+};
+// La barra compacta aparece cuando los botones quedan fuera de la vista
+function barra() {
+  $("#fija").hidden = $("#secs").getBoundingClientRect().bottom > 0;
+}
+addEventListener("scroll", barra, { passive: true });
+addEventListener("resize", barra);
 // Dibuja todo el tablero para la edición seleccionada
 function draw() {
   E = [...new Set(X.mediciones.map((m) => +m.edicion))].sort();
   if (!E.includes(Y)) Y = E[E.length - 1];
   const Pv = E.filter((y) => y < Y).pop();
-  $("#ed").innerHTML = E.map((y) => `<button aria-pressed="${y === Y}" data-y="${y}">${y}</button>`).join("");
+  $("#ed").innerHTML = $("#ed2").innerHTML = E.map((y) => `<button aria-pressed="${y === Y}" data-y="${y}">${y}</button>`).join("");
   const P = X.indicadores.map((i) => M(i.id_indicador)),
     nd = P.filter(isD).length,
     nv = P.filter((m) => has(val(m)) && !isD(m)).length,
@@ -125,20 +182,68 @@ function draw() {
     N = P.length;
   $("#h").textContent = "Resultados del Foro Económico Internacional América Latina y el Caribe " + Y;
   $("#sub").textContent =
-    `Este tablero mide los resultados del Foro que CAF organiza en Ciudad de Panamá. Reúne ${N} indicadores sobre participación, difusión, satisfacción, contactos y negocios.`;
+    "Quiénes participaron en el Foro que CAF organiza en Ciudad de Panamá, qué opinaron y qué negocios surgieron.";
+  const rTot = (m, y = Y) =>
+      sum(
+        X.rueda_negocios.filter(
+          (r) => +r.edicion === y && r.dimension === "total" && r.medida === m && r.rol === "Todos",
+        ),
+        "cantidad",
+      ),
+    recal = (id, y) => X.mediciones.find((r) => r.id_indicador === id && +r.edicion === y && r.medida === "Recalculado");
+  // Conclusiones de la edición. Las cifras de prueba se anuncian como ejemplo
+  const L = [],
+    m1 = M("I01"),
+    p1 = Pv && M("I01", Pv),
+    m9 = M("I09"),
+    rI = rTot("Empresas inscritas"),
+    rA = rTot("Empresas asistentes"),
+    conf = sum(
+      of("rueda_negocios", (r) => r.dimension === "estado" && r.item === "Confirmada" && r.rol === "Todos"),
+      "cantidad",
+    );
+  if (has(val(m1)) && !isD(m1)) {
+    const q = has(val(p1)) && esR(p1) === esR(m1) ? val(m1) / val(p1) : 0;
+    L.push(
+      `${esR(m1) ? "Se registraron" : "Asistieron"} <b>${fm(m1)} personas</b>${q ? (q >= 1.5 ? `, ${num(q)} veces las de ${Pv}` : `, frente a ${fm(p1)} en ${Pv}`) : has(val(M("I02"))) ? ` y participaron ${fm(M("I02"))} países` : ""}.${m1.estado === "revisar" && m1.revisado !== "sí" ? " El dato está por confirmar." : ""}`,
+    );
+  }
+  if (has(val(m9)) && !isD(m9)) {
+    const r = Pv && recal("I09", Pv);
+    if (r) L.push(`El Foro apareció en <b>${fm(m9)} noticias</b>, frente a ${big(val(r))} en ${Pv} con el mismo criterio de búsqueda.`);
+    else if (has(val(M("I12"))))
+      L.push(`La página web del Foro recibió <b>${fm(M("I12"))} visitas</b> y sus videos sumaron ${fm(M("I14"))} reproducciones.`);
+  }
+  if (rA) L.push(`A la rueda de negocios asistieron <b>${num(rA)} empresas</b> de las ${num(rI)} inscritas.`);
+  else if (rI)
+    L.push(
+      `La rueda de negocios ya tiene <b>${num(rI)} empresas inscritas</b>${conf ? ` y ${num(conf)} confirmaron su participación` : ""}.${isD(m1) ? " Este dato es real." : ""}`,
+    );
+  if (isD(M("I23")) && isD(M("I32")))
+    L.push(
+      `Ejemplo con datos de prueba: el <b>${fm(M("I23"))}</b> de los asistentes quedó satisfecho con los contenidos y se identificaron <b>${fm(M("I32"))} oportunidades</b> de negocio.`,
+    );
+  $("#clave").innerHTML = L.length ? `<h2>Lo más importante de ${Y}</h2><ul>${L.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
   $("#av").innerHTML =
-    `<div class="aviso">${nd ? '<span class="sw"></span>' : ""}<span>${nd ? `<b>Maqueta con datos de prueba.</b> ${nd === N ? "Las cifras de los " + N + " indicadores de " + Y + " son inventadas" : nd + " indicadores de " + Y + " tienen cifras inventadas"} para mostrar el diseño. Las barras rayadas identifican estos datos.${of("rueda_negocios", (r) => r.tipo_dato !== "dummy" && has(r.cantidad)).length ? " Las inscripciones a la rueda de negocios son reales." : ""}` : `<b>Edición ${Y} con datos de documentos de CAF.</b> Hay cifras para ${nv} de los ${N} indicadores y ${nr} de ellas están por confirmar. Los otros ${N - nv} indicadores están sin dato.`}</span></div>`;
-  $("#five").innerHTML = [
+    `<div class="aviso">${nd ? '<span class="sw"></span>' : ""}<span>${nd ? `<b>Maqueta con datos de prueba.</b> ${nd === N ? "Las cifras de los " + N + " indicadores de " + Y + " son inventadas" : nd + " indicadores de " + Y + " tienen cifras inventadas"} para mostrar el diseño. Las barras rayadas identifican estos datos.${of("rueda_negocios", (r) => r.tipo_dato !== "dummy" && has(r.cantidad)).length ? " Las inscripciones a la rueda de negocios son reales." : ""}` : `Hay cifras para ${nv} de los ${N} indicadores de ${Y} y ${nr} de ellas están por confirmar. ${["I23", "I28", "I32"].every((i) => !has(val(M(i)))) ? "Los datos de satisfacción, contactos y oportunidades están pendientes." : `Los otros ${N - nv} están pendientes.`}`}</span></div>`;
+  // Cinco cifras principales. Las que están pendientes ceden su lugar a otras con dato
+  const C5 = [
     ["I01", "Personas que asistieron al Foro"],
     ["I02", "Países representados"],
     ["I23", "Personas satisfechas con los contenidos"],
     ["I28", "Personas que hicieron un contacto útil"],
     ["I32", "Oportunidades de negocio identificadas"],
-  ]
+    ["I03", "Instituciones representadas"],
+    ["I09", "Noticias que mencionaron al Foro"],
+    ["I12", "Visitas a la página web"],
+  ];
+  $("#five").innerHTML = C5.filter(([id]) => fm(M(id)))
+    .slice(0, 5)
     .map(([id, l]) => {
       const m = M(id),
-        p = Pv && M(id, Pv);
-      return `<button data-id="${id}"><span>${id === "I01" && esR(m) ? "Personas registradas en el Foro" : l}</span>${fm(m) ? `<b>${fm(m)}</b>` : '<span class="no">Sin dato</span>'}<span class="t">${!Pv ? (fm(m) ? "Primera edición con datos" : "") : fm(p) ? `${fm(p)}${id === "I01" && esR(p) ? " personas registradas" : ""} en ${Pv}` : `Sin dato en ${Pv}`}</span>${tag(m)}</button>`;
+        r = Pv && recal(id, Pv),
+        p = r || (Pv && M(id, Pv));
+      return `<button data-id="${id}"><span>${id === "I01" && esR(m) ? "Personas registradas en el Foro" : l}</span><b>${fm(m)}</b><span class="t">${!Pv ? "Primera edición con datos" : fm(p) ? `${fm(p)}${id === "I01" && esR(p) ? " personas registradas" : ""} en ${Pv}${r ? "<br>con el mismo criterio" : ""}` : `Sin dato en ${Pv}`}</span>${tag(m)}</button>`;
     })
     .join("");
 
@@ -230,6 +335,14 @@ function draw() {
     );
   } else
     h += row(`Actividades del Foro en ${Y} por tipo`, "", none("I07"), src([], "I07"), ind("I07").formula);
+  seccion(1, h);
+
+  // Difusión en medios, redes sociales y página web
+  h = "";
+  const ACL = {
+    I10: "Suma de visitantes mensuales de los medios que publicaron",
+    I17: "Combina la cantidad, la audiencia y el tono de las noticias",
+  };
   const mt = ["I09", "I10", "I13", "I11", "I12", "I14", "I17"];
   h += row(
     "Visibilidad del Foro en medios, redes sociales y página web por año",
@@ -237,7 +350,7 @@ function draw() {
     `<div class="sc"><table><thead><tr><th>Indicador</th>${E.map((y) => `<th class="n">${y}</th>`).join("")}</tr></thead><tbody>${mt
       .map(
         (id) =>
-          `<tr><td><button class="lk" data-id="${id}">${e(ind(id).nombre_corto)}</button></td>${E.map((y) => {
+          `<tr><td><button class="lk" data-id="${id}">${e(ind(id).nombre_corto)}</button>${ACL[id] ? `<br><small>${ACL[id]}</small>` : ""}</td>${E.map((y) => {
             const m = M(id, y),
               rc = X.mediciones.find(
                 (r) => r.id_indicador === id && +r.edicion === y && r.medida === "Recalculado",
@@ -259,7 +372,7 @@ function draw() {
     const c = ["var(--b)", "var(--g)", "var(--o)"];
     h += row(
       "Tono de las noticias sobre el Foro por año",
-      "La mayoría de las noticias tiene un tono neutral.",
+      "La mayoría de las noticias tiene un tono neutral. Los informes de 2025 y 2026 usaron búsquedas diferentes.",
       tn
         .map(
           ([y, ...m]) =>
@@ -286,7 +399,7 @@ function draw() {
       src(cp, "I09"),
       `Se cuentan las noticias según el país del medio que las publicó. La gráfica muestra los ${cp.length} países con más noticias.`,
     );
-  $("#b1").innerHTML = h;
+  seccion(7, h);
 
   // Sección 2. Satisfacción, contactos y oportunidades
   h = "";
@@ -319,7 +432,7 @@ function draw() {
   } else
     h += row(
       tS,
-      Y < 2027 ? "Este indicador se mide por primera vez en 2027." : "",
+      "",
       none("I23"),
       src([], "I23"),
       ind("I23").formula,
@@ -356,7 +469,7 @@ function draw() {
       "</div>";
     h += row(
       `Opiniones sobre lo que se debe conservar, mejorar e innovar en el Foro ${Y}`,
-      "La alimentación fue el aspecto con más pedidos de mejora.".replace("La alimentación", () => {
+      `La alimentación fue el aspecto con más pedidos de mejora. La encuesta recibió ${en[0].respuestas_totales} respuestas.`.replace("La alimentación", () => {
         const x = en.filter((r) => r.pregunta === "mejorar").sort((a, b) => b.menciones - a.menciones)[0];
         return lb(x.categoria) + ", con " + x.menciones + " menciones,";
       }),
@@ -414,7 +527,7 @@ function draw() {
         "Las gerencias de negocio de CAF registran cada oportunidad con un código único. Las etapas van del contacto inicial a la iniciativa aprobada. Cada oportunidad se cuenta en su etapa actual.",
       )
     : row(tO, "", none("I32"), src([], "I32"), ind("I32").formula);
-  $("#b2").innerHTML = h;
+  seccion(2, h);
 
   // Rueda de negocios entre empresas
   const rn = of("rueda_negocios"),
@@ -427,7 +540,7 @@ function draw() {
       pick(d, m).forEach((r) => (g[r.item] = (g[r.item] || 0) + +r.cantidad));
       return Object.entries(g).sort((a, b) => b[1] - a[1]);
     },
-    vacio = `<div class="em">Este dato está pendiente para ${Y}. DADMI y AmCham son responsables de entregarlo.</div>`;
+    vacio = [PEND, "DADMI y AmCham son responsables de entregarlo."];
   const ins = tot2("total", "Empresas inscritas"),
     asi = tot2("total", "Empresas asistentes");
   h = "";
@@ -447,7 +560,7 @@ function draw() {
         : `Empresas inscritas en la rueda de negocios de ${Y}`,
       asi
         ? `Asistieron ${num(asi)} de las ${num(ins)} empresas inscritas, el ${num((asi / ins) * 100)}%.`
-        : `La lista tiene ${num(ins)} empresas. La asistencia se conocerá después de la rueda.`,
+        : `La lista tiene ${num(ins)} empresas. La asistencia se conocerá después de la rueda.${Y === 2027 ? " Es una lista preliminar con corte al 17 de diciembre de 2026." : ""}`,
       bars(f, { d: dc(pick("total", "Empresas inscritas")) }),
       src(pick("total", "Empresas inscritas"), "I01"),
       Y === 2026
@@ -492,7 +605,7 @@ function draw() {
       s2 = se.filter((x) => x[0] !== "Otros / No determinado");
     h += row(
       `Empresas inscritas en la rueda de negocios de ${Y} por sector`,
-      `${e(s2[0][0])} es el sector con más empresas, con ${num(s2[0][1])}.`,
+      `${e(s2[0][0])} es el sector con más empresas, con ${num(s2[0][1])}. La clasificación es aproximada.`,
       bars(
         [
           ...s2.slice(0, 10),
@@ -553,21 +666,20 @@ function draw() {
         "Una cita es una reunión entre una empresa que vende y una que compra. Un acuerdo es un compromiso comercial reportado por las empresas.",
       );
   const sr = SIN_RUEDA.includes(Y),
-    bR = $('[aria-controls="s6"]');
-  $("#b6").innerHTML = sr ? "" : h;
+    bR = $('#secs [aria-controls="s6"]');
+  if (sr) pendientes = [];
+  seccion(6, sr ? " " : h);
   $("#s6").classList.toggle("na", sr);
   $("#sinrueda").textContent = sr ? `La edición ${Y} no tiene información de la rueda de negocios.` : "";
   bR.hidden = sr;
-  if (sr) {
-    bR.setAttribute("aria-expanded", "false");
-    $("#s6").hidden = true;
-  }
+  if (sr && abierta === "s6") abierta = null;
 
   // Sección 3. Seguimiento a los tres y seis meses
   const mc = of("relacionamiento", (r) => r.bloque === "mantuvo_contacto");
   const tM = "Personas que mantienen los contactos que hicieron en el Foro " + Y,
     tP = `Oportunidades del Foro ${Y} que entraron a la cartera de proyectos en preparación`;
-  $("#b3").innerHTML =
+  seccion(
+    3,
     (mc.length
       ? row(
           tM,
@@ -587,7 +699,7 @@ function draw() {
     (op.length
       ? row(
           tP,
-          `A los seis meses, ${op.filter((r) => r.en_pipeline_6m === "sí").length} de ${op.length} oportunidades están en la cartera de CAF.`,
+          `A los seis meses, ${op.filter((r) => r.en_pipeline_6m === "sí").length} de ${op.length} oportunidades están en la cartera, que reúne las iniciativas que CAF estudia para una posible aprobación.`,
           bars(
             [
               ["Oportunidades identificadas", op.length],
@@ -599,14 +711,15 @@ function draw() {
           src(op, "I34"),
           "La cartera de proyectos en preparación reúne las iniciativas que CAF estudia para una posible aprobación. Las gerencias de negocio informan el avance de cada oportunidad.",
         )
-      : row(tP, "", none("I34"), src([], "I34"), ind("I34").formula));
+      : row(tP, "", none("I34"), src([], "I34"), ind("I34").formula)),
+  );
   // Sección 4. Resultados a los doce meses
   const im = of("impacto"),
     tI = `Operaciones, cooperaciones técnicas y alianzas a las que contribuyó el Foro ${Y}`,
     ii = ["I37", "I38", "I35", "I36", "I39"];
-  $("#b4").innerHTML = row(
+  const r4 = row(
     tI,
-    ii.some((i) => has(val(M(i)))) ? "Las cifras corresponden a los doce meses posteriores al Foro." : "",
+    ii.some((i) => has(val(M(i)))) ? "Cifras de los doce meses posteriores al Foro. Una operación de crédito es un préstamo de CAF y una cooperación técnica es un apoyo para estudios o asistencia." : "",
     ii.some((i) => has(val(M(i))))
       ? `<div class="nums">${cif("I37", "operaciones de crédito aprobadas")}${cif("I38", "en operaciones de crédito")}${cif("I35", "cooperaciones técnicas")}${cif("I36", "en cooperaciones técnicas")}${cif("I39", "alianzas activas")}</div>`
       : none("I37"),
@@ -616,21 +729,25 @@ function draw() {
     ),
     "Una operación de crédito es un préstamo de CAF. Una cooperación técnica es un apoyo de CAF para estudios o asistencia. Cada resultado requiere un documento que muestre su vínculo con el Foro. El Foro es uno de varios factores que influyen en estos resultados.",
   );
+  seccion(4, r4);
   tabla();
+  menu();
   control();
+  pintar();
+  evolucion();
 }
 // Sección 5. Lista completa de indicadores
 function tabla() {
   const u = (k) => [...new Set(X.indicadores.map((i) => i[k]))];
   $("#fil").innerHTML = `<label>Categoría <select id="fc"><option value="">Todas</option>${u("categoria")
     .map((c) => `<option ${c === fe ? "selected" : ""}>${e(c)}</option>`)
-    .join("")}</select></label><label>Área responsable <select id="fp"><option value="">Todas</option>${u(
+    .join("")}</select></label><label class="int">Área responsable <select id="fp"><option value="">Todas</option>${u(
     "responsable",
   )
     .map((c) => `<option ${c === fr ? "selected" : ""}>${e(c)}</option>`)
     .join("")}</select></label>`;
   $("#tb").innerHTML =
-    `<thead><tr><th>Indicador</th>${E.map((y) => `<th class="n">${y}</th>`).join("")}<th>Área responsable</th></tr></thead><tbody>` +
+    `<thead><tr><th>Indicador</th>${E.map((y) => `<th class="n">${y}</th>`).join("")}<th class="int">Área responsable</th></tr></thead><tbody>` +
     X.indicadores
       .filter((i) => (!fe || i.categoria === fe) && (!fr || i.responsable === fr))
       .map(
@@ -640,11 +757,189 @@ function tabla() {
               const m = M(i.id_indicador, y);
               return `<td class="n">${fm(m) ?? '<span class="t">sin dato</span>'}${esR(m) ? '<br><span class="t">personas registradas</span>' : ""}${tag(m) ? "<br>" + tag(m) : ""}</td>`;
             },
-          ).join("")}<td>${e(i.responsable)}</td></tr>`,
+          ).join("")}<td class="int">${e(i.responsable)}</td></tr>`,
       )
       .join("") +
     "</tbody>";
 }
+// Lista de indicadores agrupada por categoría
+function menu() {
+  const q = $("#bus").value.trim(),
+    lim = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
+    cat = [...new Set(X.indicadores.map((i) => i.categoria))];
+  if (!ind(elegido)) elegido = X.indicadores[0].id_indicador;
+  $("#sel").innerHTML = cat
+    .map(
+      (c) =>
+        `<optgroup label="${e(c)}">${X.indicadores
+          .filter((i) => i.categoria === c)
+          .map(
+            (i) =>
+              `<option value="${e(i.id_indicador)}" ${i.id_indicador === elegido ? "selected" : ""}>${e(i.nombre_corto)}</option>`,
+          )
+          .join("")}</optgroup>`,
+    )
+    .join("");
+  $("#lis").innerHTML =
+    cat
+      .map((c) => {
+        const a = X.indicadores.filter((i) => i.categoria === c && lim(i.nombre_corto + " " + c).includes(lim(q)));
+        return a.length
+          ? `<h4>${e(c)}</h4>` +
+              a
+                .map(
+                  (i) =>
+                    `<button type="button" data-ev="${e(i.id_indicador)}" aria-pressed="${i.id_indicador === elegido}">${e(i.nombre_corto)}</button>`,
+                )
+                .join("")
+          : "";
+      })
+      .join("") || '<p class="s" style="padding:12px 0">Ningún indicador coincide con la búsqueda.</p>';
+}
+// Escala fija: empieza en cero y tiene cinco tramos iguales con valores redondos.
+// Los porcentajes van siempre de 0 a 100 y las calificaciones de 0 a 5
+function escala(min, max, uni) {
+  if (uni === "porcentaje") max = Math.max(max, 100);
+  if (uni === "puntos sobre 5") max = 5;
+  const r = Math.max(max, -min) / 5,
+    p = 10 ** Math.floor(Math.log10(Math.max(r, 1))),
+    d = Math.max(1, [1, 2, 2.5, 4, 5, 10].find((x) => x * p >= r && Number.isInteger(x * p)) * p),
+    a = [];
+  for (let k = min < 0 ? Math.floor(min / d) : 0; k <= 5; k++) a.push(k * d);
+  return a;
+}
+// Nombre del eje vertical, con la magnitud incluida para que las marcas sean cortas
+function nombreEje(uni, div) {
+  const u = uni === "USD" ? "dólares (USD)" : uni,
+    s = div === 1e9 ? "miles de millones de " + u : div === 1e6 ? "millones de " + u : u;
+  return s[0].toUpperCase() + s.slice(1);
+}
+// Gráfico de líneas de un indicador. La línea une solo cifras comparables
+function evolucion() {
+  const i = ind(elegido),
+    pts = E.map((y) => {
+      const m = M(elegido, y),
+        r = X.mediciones.find(
+          (x) => x.id_indicador === elegido && +x.edicion === y && x.medida === "Recalculado" && has(val(x)),
+        ),
+        v = val(r || m);
+      return { y, m, r, v: has(v) && !isNaN(v) ? +v : null, d: isD(m), reg: esR(m) };
+    }),
+    con = pts.filter((p) => p.v !== null),
+    real = con.filter((p) => !p.d),
+    pct = con[0]?.m.unidad === "porcentaje",
+    uni = con[0]?.m.unidad,
+    f = (v) => (pct ? num(v) + "%" : uni === "USD" ? usd(v) : big(v));
+  let g = "";
+  if (con.length) {
+    const W = Math.max(300, $("#det").clientWidth || 700),
+      chico = W < 480,
+      H = chico ? 330 : 380,
+      ej = escala(Math.min(0, ...con.map((p) => p.v)), Math.max(...con.map((p) => p.v)), uni),
+      tope = ej.at(-1),
+      div = tope >= 1e9 ? 1e9 : tope >= 1e6 ? 1e6 : 1,
+      // Los puntos usan la misma magnitud que el eje
+      corto = (v) => (div > 1 ? num(v / div) : f(v)),
+      izq = 66,
+      lat = chico ? 46 : 90,
+      base = H - 56,
+      x = (y) => (E.length < 2 ? (izq + W) / 2 : izq + lat + ((y - E[0]) / (E.at(-1) - E[0])) * (W - izq - 2 * lat)),
+      yy = (v) => base - ((v - ej[0]) / (tope - ej[0])) * (base - 72);
+    g += `<text x="0" y="16" class="ej">${e(nombreEje(uni, div))}</text><text x="${(izq + W) / 2}" y="${H - 6}" text-anchor="middle" class="ej">Edición del Foro</text>`;
+    g += ej
+      .map(
+        (v) =>
+          `<line x1="${izq}" x2="${W}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v === 0 ? "#7d8a95" : "#e3e7ec"}"/><text x="${izq - 8}" y="${yy(v) + 4}" text-anchor="end">${num(v / div)}${pct ? "%" : ""}</text>`,
+      )
+      .join("");
+    pts.forEach((p, k) => {
+      const a = pts[k - 1];
+      if (a && a.v !== null && p.v !== null && a.reg === p.reg)
+        g += `<line x1="${x(a.y)}" y1="${yy(a.v)}" x2="${x(p.y)}" y2="${yy(p.v)}" stroke="var(--b)" stroke-width="2.5" ${a.d || p.d ? 'stroke-dasharray="6 5"' : ""}/>`;
+    });
+    pts.forEach((p, k) => {
+      g += `<text x="${x(p.y)}" y="${base + 22}" text-anchor="middle" style="font-size:14px">${p.y}</text>`;
+      if (p.v === null) {
+        g += `<text x="${x(p.y)}" y="${yy(0) - 10}" text-anchor="middle" class="e">Pendiente</text>`;
+        return;
+      }
+      const est = p.d
+        ? "dato de prueba"
+        : p.r
+          ? "criterio de 2026"
+          : p.m.estado === "revisar" && p.m.revisado !== "sí"
+            ? "por confirmar"
+            : "",
+        // Si la línea sube después del punto, la etiqueta se corre a la izquierda
+        sube = !chico && pts[k + 1]?.v > p.v && !(pts[k - 1]?.v > p.v),
+        mitad = corto(p.v).length * 4.9,
+        lx = sube ? x(p.y) + 8 : Math.min(x(p.y), W - mitad),
+        an = sube ? "end" : "middle";
+      g += `<circle cx="${x(p.y)}" cy="${yy(p.v)}" r="5.5" fill="${p.d ? "#fff" : "var(--b)"}" stroke="${p.d ? "var(--b)" : "#fff"}" stroke-width="2"><title>${p.y}: ${f(p.v)}${est ? ", " + est : ""}</title></circle><text x="${lx}" y="${yy(p.v) - (est ? 29 : 14)}" text-anchor="${an}" class="v">${corto(p.v)}</text>${est ? `<text x="${lx}" y="${yy(p.v) - 13}" text-anchor="${an}" class="e ${est === "por confirmar" ? "rv" : ""}">${est}</text>` : ""}`;
+    });
+    g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(i.nombre_corto)}. ${pts.map((p) => `${p.y}: ${p.v === null ? "pendiente" : f(p.v) + (p.d ? ", dato de prueba" : "")}`).join("; ")}">${g}</svg>`;
+  }
+  const u = real.at(-1),
+    ant = real.at(-2),
+    unidad = pct || uni === "USD" ? "" : " " + (u?.reg ? "personas registradas" : uni),
+    N = [];
+  if (con.some((p) => p.reg) && con.some((p) => !p.reg))
+    N.push(
+      `Las cifras de ${lista(con.filter((p) => p.reg).map((p) => "" + p.y))} cuentan personas registradas y las de ${lista(con.filter((p) => !p.reg).map((p) => "" + p.y))}, asistentes. Por eso la línea se interrumpe.`,
+    );
+  con
+    .filter((p) => p.r)
+    .forEach((p) =>
+      N.push(
+        `La cifra de ${p.y} se recalculó con el criterio de búsqueda de 2026 para poder compararla. El informe original reportó ${f(+val(p.m))}.`,
+      ),
+    );
+  if (/^I(18|19|20|21|22)$/.test(elegido)) N.push("Los informes de 2025 y 2026 usaron búsquedas diferentes. La comparación es aproximada.");
+  if (con.length === 1) N.push("Hay una sola cifra. La línea aparecerá cuando haya datos de otra edición.");
+  $("#det").innerHTML =
+    `<h3>${e(i.nombre_corto)}</h3><p>${e(i.para_que_se_mide)}</p><p class="ult">${u ? `<b>${f(u.v)}</b>${e(unidad)} en ${u.y}${ant ? `, frente a ${f(ant.v)} en ${ant.y}` : ""}` : con.length ? "Este indicador aún no tiene datos reales. La cifra que se muestra es de prueba." : "Este indicador está pendiente."}</p>${g}` +
+    (con.length
+      ? `<div class="lg">${real.length ? '<span><svg viewBox="0 0 30 12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--b)" stroke-width="2.5"/><circle cx="15" cy="6" r="4.5" fill="var(--b)"/></svg>Dato de documentos de CAF</span>' : ""}${con.some((p) => p.d) ? '<span><svg viewBox="0 0 30 12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--b)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="15" cy="6" r="4.5" fill="#fff" stroke="var(--b)" stroke-width="2"/></svg>Dato de prueba</span>' : ""}</div>`
+      : "") +
+    N.map((n) => `<p class="av">${n}</p>`).join("") +
+    `<details class="fm"><summary>Fuente y metodología</summary><dl class="nt"><dt>Fuente</dt><dd>${e(src(con.flatMap((p) => [p.m, p.r]), elegido))}</dd><dt>Metodología</dt><dd>${e(i.formula)}</dd></dl></details><div class="des"><button type="button" class="btn" data-dl="uno">Descargar este indicador en Excel</button></div>`;
+}
+function elegir(id) {
+  elegido = id;
+  for (const b of document.querySelectorAll("[data-ev]")) b.setAttribute("aria-pressed", b.dataset.ev === id);
+  $("#sel").value = id;
+  evolucion();
+}
+function modo(m) {
+  for (const b of document.querySelectorAll("[data-modo]")) b.setAttribute("aria-pressed", b.dataset.modo === m);
+  $("#evo").hidden = m !== "grafico";
+  $("#todos").hidden = m !== "tabla";
+  if (m === "grafico") evolucion();
+}
+$("#lis").onclick = (v) => {
+  const b = v.target.closest("[data-ev]");
+  if (b) elegir(b.dataset.ev);
+};
+$("#sel").onchange = (v) => elegir(v.target.value);
+$("#bus").oninput = menu;
+$("#modo").onclick = (v) => {
+  const b = v.target.closest("[data-modo]");
+  if (b) modo(b.dataset.modo);
+};
+// Desde la ficha de una cifra se llega a su gráfico
+$("#dg").addEventListener("click", (v) => {
+  const b = v.target.closest("[data-ver]");
+  if (!b) return;
+  $("#dg").close();
+  $("#bus").value = "";
+  elegido = b.dataset.ver;
+  menu();
+  modo("grafico");
+  abrir("s5");
+  const s = $(`[data-ev="${elegido}"]`);
+  $("#lis").scrollTop = s.offsetTop - $("#lis").offsetTop - 40;
+});
+addEventListener("resize", () => abierta === "s5" && evolucion());
 // Revisión automática de totales
 function control() {
   const L = [],
@@ -703,12 +998,12 @@ function ficha(id) {
     ["Fuente", src(sd ? [] : [m], id)],
     ["Metodología", i.formula],
     ["Momento de medición", i.momento && String(i.momento).replace(/ \/ /g, ", ")],
-    ["Área responsable", i.responsable],
-    ["Nota", m?.nota],
-    ["Comentario", m?.comentario],
-  ].filter((r) => has(r[1]));
+    ["Área responsable", INTERNO && i.responsable],
+    ["Nota", sd ? "El dato está pendiente de entrega." : m.nota],
+    ["Comentario", INTERNO && m?.comentario],
+  ].filter((r) => r[1] !== false && has(r[1]));
   $("#dg").innerHTML =
-    `<h2 id="dt">${e(i.nombre_corto)}</h2><p style="margin-top:6px">${sd ? `Sin dato en ${Y}` : `<b>${fm(m)}</b> ${!["porcentaje", "USD"].includes(m.unidad) ? e(esR(m) ? "personas registradas" : m.unidad) : ""} en ${Y} ${tag(m)}`}</p><dl>${D.map((r) => `<dt>${r[0]}</dt><dd>${e(r[1])}</dd>`).join("")}</dl>${x.length ? `<h3>Otras cifras disponibles de ${Y}</h3><table><tbody>${x.map((r) => `<tr><td>${e(r.medida === "Recalculado" ? "Cifra con el criterio de búsqueda de 2026" : r.medida)}</td><td class="n">${fm(r) ?? "sin dato"}</td></tr>`).join("")}</tbody></table>` : ""}<form method="dialog" style="margin-top:16px"><button class="btn">Cerrar</button></form>`;
+    `<h2 id="dt">${e(i.nombre_corto)}</h2><p style="margin-top:6px">${sd ? `Sin dato en ${Y}` : `<b>${fm(m)}</b> ${!["porcentaje", "USD"].includes(m.unidad) ? e(esR(m) ? "personas registradas" : m.unidad) : ""} en ${Y} ${tag(m)}`}</p><dl>${D.map((r) => `<dt>${r[0]}</dt><dd>${e(r[1])}</dd>`).join("")}</dl>${x.length ? `<h3>Otras cifras disponibles de ${Y}</h3><table><tbody>${x.map((r) => `<tr><td>${e(r.medida === "Recalculado" ? "Cifra con el criterio de búsqueda de 2026" : r.medida)}</td><td class="n">${fm(r) ?? "sin dato"}</td></tr>`).join("")}</tbody></table>` : ""}<form method="dialog" style="margin-top:16px"><button type="button" class="btn" data-ver="${e(id)}">Ver evolución por año</button> <button class="btn">Cerrar</button></form>`;
   $("#dg").showModal();
 }
 // Eventos de la página
@@ -718,9 +1013,10 @@ document.addEventListener("click", (v) => {
   if (!b) return;
   if (b.dataset.id) ficha(b.dataset.id);
   else if (b.dataset.y) {
+    const g = b.parentElement;
     Y = +b.dataset.y;
     draw();
-    $(`[data-y="${Y}"]`).focus();
+    g.querySelector(`[data-y="${Y}"]`).focus({ preventScroll: true });
   } else {
     dim = b.dataset.dim;
     draw();
@@ -866,24 +1162,13 @@ $("#sv").onclick = () => {
 };
 draw();
 
-// Abre una sección y cierra las demás. Con null se cierran todas
-const botones = [...document.querySelectorAll("#secs button")];
-function abrir(id) {
-  for (const b of botones) {
-    const s = b.getAttribute("aria-controls");
-    b.setAttribute("aria-expanded", s === id);
-    $("#" + s).hidden = s !== id;
-  }
-  if (!id) return;
-  const barra = $("#secs"),
-    fija = getComputedStyle(barra).position === "sticky" ? barra.offsetHeight : 0;
-  scrollTo({ top: $("#" + id).getBoundingClientRect().top + scrollY - fija });
-}
-$("#secs").onclick = (v) => {
-  const b = v.target.closest("button");
-  if (b) abrir(b.getAttribute("aria-expanded") === "true" ? null : b.getAttribute("aria-controls"));
-};
-abrir(null);
+// Los gráficos se imprimen con su fuente y metodología
+let plegadas = [];
+addEventListener("beforeprint", () => {
+  plegadas = [...document.querySelectorAll(".fm:not([open])")];
+  plegadas.forEach((d) => (d.open = true));
+});
+addEventListener("afterprint", () => plegadas.forEach((d) => (d.open = false)));
 
 // Descarga de datos en Excel. Las columnas internas de revisión quedan fuera
 const fuente = (r) => (r.tipo_dato === "dummy" ? "Dato inventado para mostrar el diseño" : NM[r.archivo_origen] || r.archivo_origen);
@@ -932,7 +1217,8 @@ const HOJAS = {
   indicadores: ["Definición de indicadores", "indicadores", [["Código", "id_indicador"], ["Indicador", "nombre_corto"], ["Nivel", "nivel"], ["Categoría", "categoria"], ["Para qué se mide", "para_que_se_mide"], ["Cálculo", "formula"], ["Unidad", "unidad"], ["Momento", "momento"], ["Fuente", cl]]],
 };
 const DESCARGAS = {
-  s1: ["Participacion_y_difusion", ["convocatoria", "actividades", "medios", "digital"]],
+  s1: ["Participacion", ["convocatoria", "actividades"]],
+  s7: ["Difusion", ["medios", "digital"]],
   s2: ["Satisfaccion_y_contactos", ["satisfaccion", "encuesta", "contactos", "oportunidades"]],
   s6: ["Rueda_de_negocios", ["rueda"]],
   s3: ["Seguimiento", ["mantuvo", "oportunidades"]],
@@ -940,6 +1226,8 @@ const DESCARGAS = {
   s5: ["Indicadores", ["mediciones", "indicadores"]],
   todo: ["Todos_los_datos", Object.keys(HOJAS)],
 };
+HOJAS.una = [HOJAS.mediciones[0], "mediciones", HOJAS.mediciones[2], (r) => r.id_indicador === elegido];
+DESCARGAS.uno = ["Indicador", ["una"]];
 // Arma un archivo ZIP sin compresión, que es el formato base de un .xlsx
 function zip(archivos) {
   const te = new TextEncoder(),
@@ -1057,7 +1345,7 @@ document.addEventListener("click", (v) => {
   if (!b) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(libro(b.dataset.dl));
-  a.download = `Foro_CAF_${DESCARGAS[b.dataset.dl][0]}.xlsx`;
+  a.download = `Foro_CAF_${DESCARGAS[b.dataset.dl][0]}${b.dataset.dl === "uno" ? "_" + elegido : ""}.xlsx`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });

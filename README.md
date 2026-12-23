@@ -63,6 +63,10 @@ Conviene hacer las correcciones en el Excel. Al guardar un CSV, Excel puede camb
 
 Los nombres de las pestañas, las columnas y los códigos de los indicadores deben conservarse, porque el código los usa para leer los datos.
 
+## Vista interna
+
+La página pública oculta la carga de Excel, la revisión automática y las áreas responsables. Para verlas, agregue `#interno` al final de la dirección del tablero, por ejemplo `Tablero_Foro_CAF.html#interno`. Esta vista solo simplifica la página. No protege los datos, porque cualquier persona que conozca la dirección puede abrirla.
+
 ## Nueva edición del Foro
 
 Agregue al Excel las filas de la nueva edición con el año en la columna `edicion`. El tablero crea el botón de ese año de forma automática.
